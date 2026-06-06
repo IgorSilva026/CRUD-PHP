@@ -1,0 +1,325 @@
+@charset "UTF-8";
+
+/* variáveis para todos */
+
+:root {
+  /* cores principais */
+  --color-primary:    #e63946;
+  --color-primary-dk: #c0212d;
+  --color-primary-lt: rgba(230, 57, 70, 0.12);
+  --color-primary-md: rgba(10, 7, 7, 0.22);
+  
+  /* cores do fundo */
+  --color-bg-deep:    #0d0d0d;
+  --color-bg-grad:    #7a0a12;
+  --color-footer-bg:  #000000;
+  
+  /* superfície */
+  --surface-card:     #1a1a1a;
+  --surface-form:     rgba(230, 57, 70, 0.07);
+  --surface-tag:      rgba(230, 57, 70, 0.15);
+  --surface-input:    #111111;
+  
+  /* cores dos texto */
+  --color-text:       #f5f5f5;
+  --color-text-muted: #9a9a9a;
+  --color-text-inv:   #ffffff;
+  --color-text-accent:#f87171;
+  
+  --color-border:     rgba(230, 57, 70, 0.2);
+  
+  /* botoes */
+  --color-success:    #22c55e;
+  --color-success-dk: #16a34a;
+  --color-warning:    #d97706;
+  --color-warning-dk: #b45309;
+  
+  /* escrita */
+
+  --font-base: "Verdana", "Geneva", "Tahoma", sans-serif;
+  --fs-sm:   0.8rem;
+  --fs-base: 1rem;
+  --fs-xl:   2.5em;
+  
+  /* wspaco */
+  --sp-xs:  4px;
+  --sp-sm:  8px;
+  --sp-md:  12px;
+  --sp-lg:  16px;
+  --sp-xl:  20px;
+  
+  /* bordas arredondadas */
+  --radius-sm: 5px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-pill: 30px;
+  --radius-full: 90px;
+  
+  /* sombras */
+  --shadow-card:  0 4px 32px rgba(0, 0, 0, 0.6);
+  --shadow-input: 0 0 0 3px rgba(230, 57, 70, 0.2);
+  
+  --transition: 0.18s ease;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  font-family: var(--font-base);
+}
+
+body {
+  margin: 0;
+  padding: 5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  background-color: var(--color-bg-deep);
+  background-image: linear-gradient(160deg, var(--color-bg-grad), var(--color-bg-deep));
+  background-attachment: fixed;
+  background-size: cover;
+}
+
+/* container largura máxima */
+header, main, section, article, footer {
+  width: 100%;
+  max-width: 700px;
+}
+
+/* cards*/
+.card, main, section, article {
+  background-color: var(--surface-card);
+  padding: var(--sp-lg);
+  margin-bottom: var(--sp-sm);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-card);
+  border: 1px solid var(--color-border);
+  text-align: center;
+}
+
+footer {
+  background-color: var(--color-footer-bg);
+  color: var(--color-text-muted);
+  text-align: center;
+  margin-top: var(--sp-lg);
+  padding: var(--sp-sm);
+  border-top: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-card);
+}
+
+/* escrita */
+header > h1 {
+  color: var(--color-text-inv);
+  text-shadow: 2px 3px 0px rgba(0, 0, 0, 0.6);
+}
+
+h2, h3, h4 {
+  color: var(--color-text);
+  margin: 0 0 var(--sp-md) 0;
+}
+
+p {
+  color: var(--color-text-muted);
+  text-align: center;
+  line-height: 1.6;
+}
+
+/* link */
+a {
+  color: var(--color-text);
+  background-color: var(--color-primary-lt);
+  padding: 0 var(--sp-xs);
+  font-weight: 600;
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+a:hover {
+  color: var(--color-primary);
+  background-color: var(--color-primary-md);
+  border-bottom-style: solid;
+}
+
+/* lista */
+ul > li::marker {
+  color: var(--color-primary);
+}
+
+/* tabela */
+table {
+  min-width: 400px;
+  border-spacing: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  margin: var(--sp-md) auto;
+}
+
+th {
+  background-color: var(--color-primary);
+  color: var(--color-text-inv);
+  padding: var(--sp-sm);
+  text-align: left;
+}
+
+td {
+  padding: var(--sp-sm);
+  color: var(--color-text-muted);
+}
+
+tr {
+  background-color: var(--color-primary-lt);
+}
+
+tr:nth-child(odd) {
+  background-color: var(--color-primary-md);
+}
+
+table.divisao {
+  border-color: #333;
+}
+
+table.divisao td {
+  background-color: var(--surface-card);
+  color: var(--color-text);
+  padding: var(--sp-xl);
+  text-align: center;
+  font-size: var(--fs-xl);
+}
+
+table.divisao tr:first-child td:last-child {
+  border-bottom: 3px solid var(--color-primary);
+  border-left: 3px solid var(--color-primary);
+}
+
+table.divisao tr:last-child td:last-child {
+  border-left: 3px solid var(--color-primary);
+}
+
+table.divisao tr:last-child td:first-child {
+  text-decoration: underline;
+}
+
+/* form */
+form {
+  background-color: var(--surface-form);
+  padding: var(--sp-lg);
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-border);
+}
+
+fieldset {
+  border: 1px dotted var(--color-border);
+  border-radius: var(--radius-full);
+}
+
+/* label */
+label, legend {
+  font-size: var(--fs-sm);
+  font-weight: 400;
+  background-color: var(--surface-tag);
+  color: var(--color-text-accent);
+  padding: 3px var(--sp-sm);
+  border-radius: var(--radius-full);
+}
+
+label {
+  display: block;
+  width: fit-content;
+  margin-top: var(--sp-md);
+  margin-bottom: 0;
+}
+
+/* Labels para radio e checkbox */
+input[type="radio"] + label,
+input[type="checkbox"] + label {
+  display: inline-block;
+  font-size: var(--fs-base);
+  background-color: transparent;
+  font-weight: normal;
+  color: var(--color-text-muted);
+}
+
+legend {
+  width: auto;
+  margin: 0;
+}
+
+/* formaularrio com input */
+input[type="text"],
+input[type="number"],
+input[type="date"],
+input[type="datetime"],
+input[type="datetime-local"],
+input[type="email"],
+input[type="month"],
+input[type="password"],
+input[type="range"],
+input[type="tel"],
+input[type="time"],
+input[type="week"],
+select {
+  width: 100%;
+  padding: 7px 14px;
+  font-size: var(--fs-base);
+  margin: var(--sp-sm) 0;
+  border: 1px solid #333;
+  border-radius: var(--radius-pill);
+  background-color: var(--surface-input);
+  color: var(--color-text);
+  transition: var(--transition);
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-input);
+}
+
+/* bortao do form*/
+input[type="submit"],
+input[type="reset"],
+input[type="button"],
+button {
+  width: 50%;
+  font-size: var(--fs-base);
+  color: var(--color-text-inv);
+  padding: 10px var(--sp-xl);
+  margin: var(--sp-xs) 0;
+  border: none;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  transition: background-color var(--transition), transform var(--transition);
+}
+
+/*  botao submit */
+input[type="submit"],
+input[type="button"],
+button {
+  background-color: var(--color-primary);
+}
+
+input[type="submit"]:hover,
+input[type="button"]:hover,
+button:hover {
+  background-color: var(--color-primary-dk);
+}
+
+/* reset */
+input[type="reset"] {
+  background-color: var(--color-warning);
+}
+
+input[type="reset"]:hover {
+  background-color: var(--color-warning-dk);
+}
+
+/* efeito */
+input:active,
+button:active {
+  transform: scale(0.98);
+}
